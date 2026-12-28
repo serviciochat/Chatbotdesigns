@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="ANIMEDEROPA — asistente virtual Ani.">
+  <title>ANIMEDEROPA | Asistente 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <style>
+    .language-switch{display:flex;gap:4px;margin-left:auto;margin-right:12px;padding:4px;border:1px solid var(--line);border-radius:24px;background:#ffffff08}
+    .language-switch button{border:0;border-radius:18px;padding:6px 10px;background:transparent;color:#c3c8d8;font-size:11px;font-weight:800;cursor:pointer}
+    .language-switch button.active{background:var(--pink);color:#17172b}
+    @media(max-width:480px){.topbar{gap:7px}.language-switch{margin-right:2px}.language-switch button{padding:6px 8px}.top-note{display:none}}
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ANIMEDEROPA home"><span class="brand-mark">A</span><span>ANIME<span class="brand-accent">DEROPA</span></span></a>
+    <div class="top-note"><span class="live-dot"></span><span data-i18n="online">ASISTENTE VIRTUAL EN LÍNEA</span></div>
+    <div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="es" class="active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </header>
+  <main class="page-shell">
+    <section class="hero robot-only">
+      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-glow"></div><div id="heroRobot" class="hero-robot"></div><div class="hero-tag" data-i18n="heroTag">¡Hola! Soy Ani 👋</div></div>
+    </section>
+  </main>
+  <button class="chat-launcher" id="chatLauncher"><span class="launcher-pulse"></span><span class="launcher-robot">🤖</span><span data-i18n="talkToAni">Habla con Ani</span></button>
+  <aside class="chat-panel" id="chatPanel" aria-label="Chat with Ani" aria-hidden="true">
+    <div class="chat-header"><div class="chat-avatar">A<span></span></div><div class="chat-title"><strong>Ani</strong><small><i></i><span data-i18n="virtualAssistant">Asistente virtual</span></small></div><button id="closeChat" class="close-chat" aria-label="Cerrar chat">×</button></div>
+    <div class="robot-stage" id="robotStage"><div class="stage-glow"></div><div id="robotCanvas" class="robot-canvas"></div><div class="robot-caption" id="robotCaption">¡Hola! Soy Ani 👋</div></div>
+    <div class="chat-messages" id="chatMessages"><div class="message bot-message" id="welcomeMessage">¡Hola! 👋 Bienvenido a ANIMEDEROPA. ¿En qué te podemos ayudar?</div></div>
+    <div class="quick-replies"><button data-intent="cost" data-i18n="prices">Precios</button><button data-intent="delivery" data-i18n="delivery">Delivery</button><button data-intent="sizes" data-i18n="sizes">Tallas</button><button data-intent="confirm" data-i18n="confirmOrder">Confirmar pedido</button></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" type="text" placeholder="Escribe tu mensaje..." autocomplete="off" aria-label="Escribe tu mensaje"><button type="submit" aria-label="Enviar mensaje">➤</button></form>
+    <div class="chat-footnote" data-i18n="footnote">Ani puede ayudarte con productos, tallas, pagos y envíos.</div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
